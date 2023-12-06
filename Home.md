@@ -46,8 +46,8 @@ fn main() {
     .expect("error while running tauri application");
 }
 
-#[tauri::command]                                     //tauri command macro, set the function to call frontend
-fn hello_greet(name: &str) -> String {                //hello_greet function we call
+#[tauri::command]                                     //tauri command macro, set the function to call in frontend
+fn hello_greet(name: &str) -> String {                //hello_greet function we called
     format!("Hello, {}", name)
 }
 ```
