@@ -8,7 +8,7 @@ import Greet from './greet';
 export default function Home() {
   return (
     <main className="flex min-h-screen flex-col items-center justify-between p-24">
-        <Greet />
+        <Greet />                                               {/* Component  */}
     </main>
   )
 }
@@ -18,13 +18,13 @@ app-folder/src/app/greet.tsx
 'use client';
 
 import { useEffect, useState } from 'react';
-import { invoke } from '@tauri-apps/api/tauri';
+import { invoke } from '@tauri-apps/api/tauri';                  //tauri INVOKE command
 
 export default function Greet() {
         const [greeting, setGreeting] = useState('');
 
         useEffect(()=>{
-                invoke('hello_greet', { name: 'John Scena !' })
+                invoke('hello_greet', { name: 'John Scena !' })  //'hello_greet', function in main.rs
                 .then(result=> setGreeting(result))
                 .catch(console.error)
         },[])
@@ -40,14 +40,14 @@ app-folder/src-tauri/src/main.rs
 fn main() {
   tauri::Builder::default()
     .invoke_handler(tauri::generate_handler![
-        hello_greet
+        hello_greet                                    //Add hello_greet function here to expose the function in frontend
     ])
     .run(tauri::generate_context!())
     .expect("error while running tauri application");
 }
 
-#[tauri::command]
-fn hello_greet(name: &str) -> String {
+#[tauri::command]                                     //tauri command macro, set the function to call frontend
+fn hello_greet(name: &str) -> String {                //hello_greet function we call
     format!("Hello, {}", name)
 }
 ```
